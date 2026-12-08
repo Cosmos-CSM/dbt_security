@@ -1,9 +1,8 @@
 ﻿using System.Text;
 
-using CSM_Database_Testing;
+using CSharp_Database_Extension_Testing;
 
-using CSM_Foundation_Core.Core.Extensions;
-using CSM_Foundation_Core.Core.Utils;
+using CSharp_Extension.Common.Utils;
 
 using CSM_Security_Database_Core.Entities;
 
@@ -39,7 +38,7 @@ static public class DraftUtils {
             @ref.Username = $"{Epy}_usr";
         }
 
-        if (@ref.Password == null || @ref.Password.Empty()) {
+        if (@ref.Password == null || (@ref.Password.Length == 0)) {
             @ref.Password = Encoding.UTF8.GetBytes($"{Epy}_pwd");
         }
 
@@ -90,7 +89,7 @@ static public class DraftUtils {
     ///     A drafted <see cref="CSM_Security_Database_Core.Entities.Action"/>.
     /// </returns>
     static public Action Action(Action? @ref = null) {
-        @ref = BaseDraftUtils.NamedEntity(@ref);
+        @ref = BaseDraftUtils.Entity(@ref);
         return @ref;
     }
 
@@ -104,7 +103,7 @@ static public class DraftUtils {
     ///     A drafted <see cref="CSM_Security_Database_Core.Entities.Solution"/>.
     /// </returns>
     static public Solution Solution(Solution? @ref = null) {
-        @ref = BaseDraftUtils.NamedEntity(@ref);
+        @ref = BaseDraftUtils.Entity(@ref);
         if (string.IsNullOrWhiteSpace(@ref.Sign)) {
             @ref.Sign = Epy[..5].ToUpper();
         }
@@ -122,7 +121,7 @@ static public class DraftUtils {
     ///     A drafted <see cref="CSM_Security_Database_Core.Entities.Feature"/>.
     /// </returns>
     static public Feature Feature(Feature? @ref = null) {
-        @ref = BaseDraftUtils.NamedEntity(@ref);
+        @ref = BaseDraftUtils.Entity(@ref);
         return @ref;
     }
 
@@ -136,7 +135,7 @@ static public class DraftUtils {
     ///     A drafted <see cref="CSM_Security_Database_Core.Entities.Permit"/>.
     /// </returns>
     static public Permit Permit(Permit? @ref = null) {
-        @ref = BaseDraftUtils.NamedEntity(@ref);
+        @ref = BaseDraftUtils.Entity(@ref);
         return @ref;
     }
 
@@ -150,7 +149,7 @@ static public class DraftUtils {
     ///     A drafted <see cref="CSM_Security_Database_Core.Entities.Profile"/>.
     /// </returns>
     static public Profile Profile(Profile? @ref = null) {
-        @ref = BaseDraftUtils.NamedEntity(@ref);
+        @ref = BaseDraftUtils.Entity(@ref);
         return @ref;
     }
 
@@ -165,7 +164,7 @@ static public class DraftUtils {
     ///     A drafted <see cref="CSM_Security_Database_Core.Entities.Vendor"/>.
     /// </returns>
     static public Vendor Vendor(Vendor? @ref = null) {
-        @ref = BaseDraftUtils.NamedEntity(@ref);
+        @ref = BaseDraftUtils.Entity(@ref);
         @ref.Type = VendorType.Supplier;
         return @ref;
     }

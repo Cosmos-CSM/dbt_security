@@ -13,7 +13,7 @@ namespace CSM_Security_Database_Core.Entities;
 ///     Represents a solution metadata info into the ecosystem.
 /// </summary>
 public class Solution
-    : SecurityNamedEntityBase {
+    : SecurityEntityBase {
 
     /// <summary>
     ///     Unique solution signature.

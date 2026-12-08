@@ -1,4 +1,4 @@
-﻿using CSM_Database_Core.Depots.Models;
+﻿using CSharp_Database_Extension.Depots.Models;
 
 using CSM_Security_Database_Core.Depots;
 using CSM_Security_Database_Core.Entities;
@@ -15,12 +15,12 @@ namespace Integration_Tests.DepotsTests;
 /// </summary>
 public class PermitsDepotTests
     : SecurityDepotIntegrationTestsBase<Permit, PermitsDepot> {
-    protected override Permit EntityFactory(string Entropy) {
+    protected override async Task<Permit> EntityFactory(string Entropy) {
         Permit permit = DraftUtils.Permit(
                 new Permit {
-                    Action = _storeManager.StoreAction().Result,
-                    Feature = _storeManager.StoreFeature().Result,  
-                    Solution = _storeManager.StoreSolution().Result,
+                    Action = await _storeManager.StoreAction(),
+                    Feature = await _storeManager.StoreFeature(),  
+                    Solution = await _storeManager.StoreSolution(),
                 }
             );
         return permit;

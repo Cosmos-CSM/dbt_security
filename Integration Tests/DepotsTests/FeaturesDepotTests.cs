@@ -1,4 +1,4 @@
-﻿using CSM_Database_Core.Depots.Models;
+﻿using CSharp_Database_Extension.Depots.Models;
 
 using CSM_Security_Database_Core.Depots;
 using CSM_Security_Database_Core.Entities;
@@ -14,10 +14,10 @@ namespace Integration_Tests.DepotsTests;
 public class FeaturesDepotTests
     : SecurityDepotIntegrationTestsBase<Feature, FeaturesDepot> {
 
-    protected override Feature EntityFactory(string Entropy) {
+    protected override async Task<Feature> EntityFactory(string Entropy) {
 
         Feature feature = DraftUtils.Feature();
-        return feature;
+        return await Task.FromResult(feature);
     }
 
     public override async Task Update_Single_Success() {

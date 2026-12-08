@@ -1,4 +1,4 @@
-﻿using CSM_Database_Core.Depots.Models;
+﻿using CSharp_Database_Extension.Depots.Models;
 
 using CSM_Security_Database_Core.Depots;
 using CSM_Security_Database_Core.Entities;
@@ -14,9 +14,9 @@ namespace Integration_Tests.DepotsTests;
 public class UserInfosTests
     : SecurityDepotIntegrationTestsBase<UserInfo, UserInfosDepot> {
 
-    protected override UserInfo EntityFactory(string Entropy) {
+    protected override async Task<UserInfo> EntityFactory(string Entropy) {
         UserInfo userInfo = DraftUtils.UserInfo();
-        return userInfo;
+        return await Task.FromResult(userInfo);
     }
 
     public override async Task Update_Single_Success() {

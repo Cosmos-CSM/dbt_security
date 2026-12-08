@@ -1,4 +1,4 @@
-﻿using CSM_Database_Testing.Managers;
+﻿using CSharp_Database_Extension_Testing.Managers;
 
 using CSM_Security_Database_Core.Entities;
 

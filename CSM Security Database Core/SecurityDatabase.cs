@@ -1,5 +1,5 @@
-﻿using CSM_Database_Core;
-using CSM_Database_Core.Core.Models;
+﻿using CSharp_Database_Extension;
+using CSharp_Database_Extension.Common.Models;
 
 using CSM_Security_Database_Core.Entities;
 
@@ -16,7 +16,7 @@ public class SecurityDatabase
     /// <summary>
     ///     Database signature
     /// </summary>
-    public override string Sign { get; protected set; } = "CSMS";
+    public override string Signature { get; protected set; } = "CSMS";
 
     /// <summary>
     ///     Creates a new instance.

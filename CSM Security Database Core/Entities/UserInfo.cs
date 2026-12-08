@@ -11,11 +11,6 @@ public class UserInfo
     : SecurityEntityBase {
 
     /// <summary>
-    ///     User personal name.
-    /// </summary>
-    public string Name { get; set; } = string.Empty;
-
-    /// <summary>
     ///     User personal last name.
     /// </summary>
     public string LastName { get; set; } = string.Empty;

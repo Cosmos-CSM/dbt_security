@@ -1,5 +1,5 @@
-﻿using CSM_Database_Core.Core.Attributes;
-using CSM_Database_Core.Core.Extensions;
+﻿using CSharp_Database_Extension.Common.Attributes;
+using CSharp_Database_Extension.Common.Extensions;
 
 using CSM_Security_Database_Core.Abstractions.Bases;
 
@@ -11,7 +11,7 @@ namespace CSM_Security_Database_Core.Entities;
 ///     Represents a permit into the ecosystem, to trace security through actions into system.
 /// </summary>
 public class Permit
-    : SecurityNamedEntityBase {
+    : SecurityEntityBase {
 
     /// <summary>
     ///     Solution data.

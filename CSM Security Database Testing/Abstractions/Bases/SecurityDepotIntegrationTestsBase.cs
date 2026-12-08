@@ -1,9 +1,8 @@
-﻿using CSM_Database_Core.Depots.Abstractions.Interfaces;
-using CSM_Database_Core.Entities.Abstractions.Interfaces;
+﻿using CSharp_Database_Extension;
+using CSharp_Database_Extension.Depots.Abstractions.Interfaces;
 
-using CSM_Database_Testing.Abstractions.Bases;
-using CSM_Database_Testing.Disposing.Abstractions.Bases;
-
+using CSharp_Database_Extension_Testing.Abstractions.Bases;
+using CSharp_Database_Extension_Testing.Disposing.Abstractions.Bases;
 using CSM_Security_Database_Core;
 
 using CSM_Security_Database_Testing.Managers;

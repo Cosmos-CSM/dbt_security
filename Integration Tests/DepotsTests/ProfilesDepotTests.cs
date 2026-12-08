@@ -1,5 +1,5 @@
-﻿using CSM_Database_Core.Depots.Models;
-using CSM_Database_Core.Depots.Models.Structs;
+﻿using CSharp_Database_Extension.Depots.Models;
+using CSharp_Database_Extension.Depots.Models.Structs;
 
 using CSM_Security_Database_Core.Depots;
 using CSM_Security_Database_Core.Entities;
@@ -17,10 +17,9 @@ namespace Integration_Tests.DepotsTests;
 public class ProfilesDepotTests
     : SecurityDepotIntegrationTestsBase<Profile, ProfilesDepot> {
 
-    protected override Profile EntityFactory(string Entropy) {
-        User user = _storeManager.StoreUser().Result;
-        Permit permit = _storeManager.StorePermit().Result;
-
+    protected override async Task<Profile> EntityFactory(string Entropy) {
+        User user = await _storeManager.StoreUser();
+        Permit permit = await _storeManager.StorePermit();
         Profile profile = DraftUtils.Profile(
                 new Profile {
                     Users = [

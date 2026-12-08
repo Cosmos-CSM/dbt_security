@@ -1,4 +1,5 @@
-﻿using CSM_Database_Core.Depots.Models;
+﻿using CSharp_Database_Extension.Depots.Models;
+using CSharp_Database_Extension.Depots.Models.Structs;
 
 using CSM_Security_Database_Core.Depots;
 using CSM_Security_Database_Core.Entities;
@@ -16,9 +17,9 @@ namespace Integration_Tests.DepotsTests;
 public class VendorsDepotTests
     : SecurityDepotIntegrationTestsBase<Vendor, VendorsDepot> {
 
-    protected override Vendor EntityFactory(string Entropy) {
+    protected override async Task<Vendor> EntityFactory(string Entropy) {
         Vendor vendor = DraftUtils.Vendor();
-        return vendor;
+        return await Task.FromResult(vendor);
     }
 
     public override async Task Update_Single_Success() {
@@ -38,15 +39,15 @@ public class VendorsDepotTests
                 new QueryInput<Vendor, UpdateInput<Vendor>> {
                     Parameters = new UpdateInput<Vendor> {
                         Entity = vendor,
-                        Relations = new Dictionary<string, IDictionary<string, CSM_Database_Core.Depots.Models.Structs.RelationUpdate[]>> {
+                        Relations = new Dictionary<string, IDictionary<string, RelationUpdate[]>> {
                             {
                                 nameof(Vendor.Users),
-                                new Dictionary<string, CSM_Database_Core.Depots.Models.Structs.RelationUpdate[]> {
+                                new Dictionary<string, RelationUpdate[]> {
                                     {
                                         string.Empty,
                                         [
-                                            new CSM_Database_Core.Depots.Models.Structs.RelationUpdate{
-                                                Action = CSM_Database_Core.Depots.Models.Structs.RelationUpdateAction.ADD,
+                                            new RelationUpdate{
+                                                Action = RelationUpdateAction.ADD,
                                                 Entity = exUser
                                             }
                                         ]

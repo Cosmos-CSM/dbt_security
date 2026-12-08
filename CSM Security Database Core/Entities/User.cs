@@ -1,5 +1,5 @@
-﻿using CSM_Database_Core.Core.Attributes;
-using CSM_Database_Core.Core.Extensions;
+﻿using CSharp_Database_Extension.Common.Attributes;
+using CSharp_Database_Extension.Common.Extensions;
 
 using CSM_Security_Database_Core.Core;
 

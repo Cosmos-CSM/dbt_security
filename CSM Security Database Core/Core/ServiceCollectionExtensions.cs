@@ -1,9 +1,8 @@
-﻿using CSM_Database_Core.Core.Models;
+﻿using CSharp_Database_Extension.Common.Models;
 
 using CSM_Security_Database_Core.Depots;
 using CSM_Security_Database_Core.Depots.Abstractions.Interfaces;
 
-using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace CSM_Security_Database_Core.Core;

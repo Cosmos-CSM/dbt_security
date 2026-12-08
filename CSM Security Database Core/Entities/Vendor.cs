@@ -47,7 +47,7 @@ public enum VendorType {
 /// <summary>
 /// Represents a vendor entity in the security database, which can be an owner, supplier, contractor, etc. Each vendor can have multiple users associated with it.
 /// </summary>
-public class Vendor : SecurityNamedEntityBase {
+public class Vendor : SecurityEntityBase {
 
     #region Properties
     /// <summary>

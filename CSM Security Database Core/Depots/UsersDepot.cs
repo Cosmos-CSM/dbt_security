@@ -1,9 +1,9 @@
-﻿using CSM_Database_Core.Core.Errors;
-using CSM_Database_Core.Depots.Abstractions.Bases;
-using CSM_Database_Core.Depots.Models;
-using CSM_Database_Core.Entities.Abstractions.Interfaces;
+﻿using CSharp_Database_Extension;
+using CSharp_Database_Extension.Common.Errors;
+using CSharp_Database_Extension.Depots.Abstractions.Bases;
+using CSharp_Database_Extension.Depots.Models;
 
-using CSM_Foundation_Core.Abstractions.Interfaces;
+using CSharp_Extension.Common.Abstractions.Interfaces;
 
 using CSM_Security_Database_Core.Depots.Abstractions.Interfaces;
 using CSM_Security_Database_Core.Entities;

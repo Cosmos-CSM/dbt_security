@@ -1,4 +1,4 @@
-﻿using CSM_Database_Core.Depots.Models;
+﻿using CSharp_Database_Extension.Depots.Models;
 
 using CSM_Security_Database_Core.Depots;
 
@@ -15,9 +15,9 @@ namespace Integration_Tests.DepotsTests;
 public class ActionsDepotTests
     : SecurityDepotIntegrationTestsBase<Action, ActionsDepot> {
 
-    protected override Action EntityFactory(string entropy) {
+    protected override Task<Action> EntityFactory(string entropy) {
         Action action = DraftUtils.Action();
-        return action;
+        return Task.FromResult(action);
     }
 
     public override async Task Update_Single_Success() {

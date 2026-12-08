@@ -12,7 +12,7 @@ namespace CSM_Security_Database_Core.Entities;
 ///     Represents a group of permits into th eecosystem for easier security management.
 /// </summary>
 public class Profile
-    : SecurityNamedEntityBase {
+    : SecurityEntityBase {
 
     /// <summary>
     ///     Permits data.
